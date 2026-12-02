@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17152b"><title>Dog Clicker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#493875,#17152b 70%);color:#fff;font-family:system-ui,sans-serif}main{max-width:520px;margin:auto;padding:18px}.top,.stats,.actions,.nav{display:flex;gap:10px;justify-content:space-between;align-items:center}.top{font-size:22px;font-weight:900;color:#ffdb78}.stats{margin:20px 0}.stat,.panel,.arena{background:#ffffff12;border:1px solid #ffffff25;border-radius:20px;padding:15px}.stat{flex:1;text-align:center}.stat small{display:block;color:#c9c2df}.stat b{font-size:24px;color:#ffdb78}.arena{text-align:center;padding:22px}.dog{display:block;width:100%;font-size:120px;background:none;border:0;cursor:pointer}.hint,.muted{color:#c9c2df;font-size:13px}.gain{height:24px;color:#ffdf76;font-weight:bold}.actions>* ,.nav>*{flex:1}.btn{border:1px solid #ffffff30;border-radius:14px;padding:13px 8px;background:#ffffff18;color:white;font-weight:700;font-size:14px}.primary{background:linear-gradient(100deg,#ffb84d,#ffdf82);color:#342044;border:0}.panel{margin-top:14px}.panel h3{margin:0 0 12px}.nav{margin:14px 0}.hidden{display:none}.input{width:100%;padding:12px;background:#17152b;color:white;border:1px solid #ffffff40;border-radius:12px;margin:8px 0}.row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #ffffff20}
+</style></head><body><main>
+<div class="top"><span>🐾 DOG CLICKER</span><span id="nick">Игрок</span></div>
+<div class="stats"><div class="stat"><small>Монеты</small><b id="coins">0</b></div><div class="stat"><small>За тап</small><b id="rate">1</b></div></div>
+<section class="arena"><div id="dogName" class="muted">Двортерьер · Обычная</div><button id="dog" class="dog">🐶</button><div id="gain" class="gain"></div><div class="hint">Нажимай на собаку и собирай монеты!</div></section>
+<div class="actions" style="margin-top:12px"><button id="egg" class="btn primary">🥚 Яйцо · 50</button><button id="upgrade" class="btn">⚡ Улучшить · 25</button></div>
+<section class="panel"><h3>🐕 Коллекция</h3><div id="collection"></div></section>
+<div class="nav"><button class="btn" data-tab="tasks">🎯 Задания</button><button class="btn" data-tab="rating">🏆 Рейтинг</button><button class="btn" data-tab="profile">👤 Профиль</button></div>
+<section class="panel hidden" id="tasks"><h3>Задание</h3><div class="row"><span>Сделай 100 тапов</span><b id="clicks">0/100</b></div><button id="claim" class="btn">Забрать 100 монет</button></section>
+<section class="panel hidden" id="rating"><h3>🏆 Рейтинг</h3><p class="muted">Пока показывается твой локальный результат. Мировой онлайн-рейтинг подключим через сервер.</p><b id="score"></b></section>
+<section class="panel hidden" id="profile"><h3>Профиль и настройки</h3><input id="nameInput" class="input" maxlength="18" placeholder="Твой ник"><button id="saveName" class="btn primary">Сохранить ник</button><div class="row"><label>Звуки</label><input type="checkbox" id="sound" checked></div><button id="reset" class="btn">🔄 Сбросить прогресс</button></section>
+<p class="muted" style="text-align:center">Прогресс сохраняется на этом устройстве.</p></main>
+<script>
+const $=x=>document.getElementById(x),base={coins:0,power:1,taps:0,nick:"Игрок",dogs:[{name:"Двортерьер",emoji:"🐶",rarity:"Обычная",rate:1}],active:0,claimed:false};let s;try{s={...base,...JSON.parse(localStorage.getItem("dog-clicker")||"{}")}}catch{s={...base}};
+const cur=()=>s.dogs[s.active]||s.dogs[0],save=()=>{localStorage.setItem("dog-clicker",JSON.stringify(s));draw()};
+function draw(){$("coins").textContent=Math.floor(s.coins);$("rate").textContent=cur().rate*s.power;$("nick").textContent=s.nick;$("dog").textContent=cur().emoji;$("dogName").textContent=cur().name+" · "+cur().rarity;$("collection").innerHTML=s.dogs.map((d,i)=>'<button class="btn" data-dog="'+i+'">'+d.emoji+' '+d.name+' ('+d.rate+'/тап)</button> ').join("");$("clicks").textContent=Math.min(100,s.taps)+"/100";$("claim").disabled=s.taps<100||s.claimed;$("egg").disabled=s.coins<50;$("upgrade").disabled=s.coins<25;$("score").textContent=Math.floor(s.coins)+" монет";$("nameInput").value=s.nick}
+$("dog").onclick=()=>{let n=cur().rate*s.power;s.coins+=n;s.taps++;$("gain").textContent="+"+n+" 🪙";if($("sound").checked)try{let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=500;g.gain.value=.03;o.start();o.stop(c.currentTime+.06)}catch{}save()};
+$("egg").onclick=()=>{if(s.coins<50)return;s.coins-=50;let x=Math.random(),d=x>.97?["🐲","Драко-пёс","Легендарная",20]:x>.82?["🦮","Ретривер","Эпическая",8]:x>.52?["🐕","Шиба-ину","Редкая",3]:["🐶","Бигль","Обычная",2];s.dogs.push({emoji:d[0],name:d[1],rarity:d[2],rate:d[3]});s.active=s.dogs.length-1;save();alert("Из яйца вылупился "+d[1]+"! "+d[2])};
+$("upgrade").onclick=()=>{if(s.coins>=25){s.coins-=25;s.power++;save()}};
+$("collection").onclick=e=>{let b=e.target.closest("[data-dog]");if(b){s.active=+b.dataset.dog;save()}};
+$("saveName").onclick=()=>{s.nick=$("nameInput").value.trim()||"Игрок";save()};
+$("claim").onclick=()=>{if(s.taps>=100&&!s.claimed){s.coins+=100;s.claimed=true;save()}};
+$("reset").onclick=()=>{if(confirm("Сбросить весь прогресс?")){s={...base,dogs:[...base.dogs]};save()}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>["tasks","rating","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab)));draw();
+</script></body></html>
