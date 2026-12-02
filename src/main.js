@@ -24,7 +24,8 @@ function render(){
   if(sq===selected)el.classList.add('selected');
   if(lastMove&&(sq===lastMove.from||sq===lastMove.to))el.classList.add('last');
   if(legal.some(m=>m.to===sq))el.classList.add(piece?'capture':'legal');
-  el.setAttribute('aria-label',sq);el.textContent=piece?glyph[piece.color+piece.type]:'';
+  el.setAttribute('aria-label',sq);if(piece) el.classList.add(piece.color==='w'?'piece-white':'piece-black');
+  el.textContent=piece?glyph[piece.color+piece.type]:'';
   if(fi===0)el.insertAdjacentHTML('beforeend',`<span class="coord rank">${ranks[ri]}</span>`);
   if(ri===7)el.insertAdjacentHTML('beforeend',`<span class="coord file">${files[fi]}</span>`);
   el.addEventListener('click',()=>tap(sq));board.appendChild(el);
