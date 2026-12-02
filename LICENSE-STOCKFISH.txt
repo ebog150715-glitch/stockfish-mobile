@@ -1,0 +1,5 @@
+Stockfish.js 19.0.1 is distributed under the GNU General Public License, version 3 (GPL-3.0).
+The application uses the stockfish npm package, version 19.0.1, lite single-threaded WebAssembly build.
+Upstream source: https://github.com/nmrugg/stockfish.js
+Package: https://www.npmjs.com/package/stockfish
+The matching JavaScript and WebAssembly engine files are copied unmodified into the Android application assets.
