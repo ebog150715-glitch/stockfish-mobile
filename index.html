@@ -1,6 +1,26 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><title>Stockfish Mobile</title></head>
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101722"><title>Stockfish Mobile</title>
+</head>
 <body>
-<div id="app"><h1>♟ Stockfish Mobile</h1><p>Шахматный анализатор</p><p>Следующий этап: доска, ввод FEN и подключение движка Stockfish.</p></div>
-</body></html>
+  <div class="app">
+    <header><div class="logo">♟ <span>STOCKFISH</span></div><div class="sub">МОБИЛЬНЫЙ ШАХМАТНЫЙ АНАЛИЗАТОР</div></header>
+    <main>
+      <div class="board-shell"><div id="board" class="board" aria-label="Шахматная доска"></div></div>
+      <section class="controls">
+        <button id="analyze" class="primary">♟ Найти лучший ход</button>
+        <div class="button-row"><button id="new">Новая партия</button><button id="flip">Перевернуть доску</button><button id="undo">Отменить ход</button></div>
+        <div class="result"><div class="result-label">ЛУЧШИЙ ХОД</div><div id="best" class="best">—</div><div id="eval" class="eval">Движок ещё не запущен</div></div>
+        <label for="fen">Позиция FEN</label><textarea id="fen" rows="3" spellcheck="false"></textarea>
+        <button id="load">Загрузить позицию FEN</button>
+        <div id="status" role="status">Выбери фигуру, затем клетку назначения, или нажми «Найти лучший ход».</div>
+        <p class="note">Анализ учебных позиций и завершённых партий. Автоматическое распознавание скриншотов пока не включено.</p>
+      </section>
+    </main>
+    <footer>Stockfish 19 Lite · работает локально на устройстве</footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
