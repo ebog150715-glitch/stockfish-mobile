@@ -1,26 +1,8 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101722"><title>Stockfish Mobile</title>
-</head>
-<body>
-  <div class="app">
-    <header><div class="logo">♟ <span>STOCKFISH</span></div><div class="sub">МОБИЛЬНЫЙ ШАХМАТНЫЙ АНАЛИЗАТОР</div></header>
-    <main>
-      <div class="board-shell"><div id="board" class="board" aria-label="Шахматная доска"></div></div>
-      <section class="controls">
-        <button id="analyze" class="primary">♟ Найти лучший ход</button>
-        <div class="button-row"><button id="new">Новая партия</button><button id="flip">Перевернуть доску</button><button id="undo">Отменить ход</button></div>
-        <div class="result"><div class="result-label">ЛУЧШИЙ ХОД</div><div id="best" class="best">—</div><div id="eval" class="eval">Движок ещё не запущен</div></div>
-        <label for="fen">Позиция FEN</label><textarea id="fen" rows="3" spellcheck="false"></textarea>
-        <button id="load">Загрузить позицию FEN</button>
-        <div id="status" role="status">Выбери фигуру, затем клетку назначения, или нажми «Найти лучший ход».</div>
-        <p class="note">Анализ учебных позиций и завершённых партий. Автоматическое распознавание скриншотов пока не включено.</p>
-      </section>
-    </main>
-    <footer>Stockfish 19 Lite · работает локально на устройстве</footer>
-  </div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101722"><link rel="manifest" href="./manifest.webmanifest"><title>Chess AI Poco X7</title></head>
+<body><div class="app"><header class="top"><div><div class="logo">♟ <span>CHESS AI</span></div><div class="sub">ШАХМАТНЫЙ ТРЕНЕР ДЛЯ POCO X7</div></div><span class="tag" id="engineState">Stockfish загружается</span></header>
+<main><section class="card"><div class="row"><b id="turn">Ход белых</b><span class="muted" id="moveNo">Ход 1</span></div><div class="board-shell"><div id="board" class="board" aria-label="Шахматная доска"></div><svg viewBox="0 0 800 800"><defs><marker id="arrowHead" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L0 6L6 3z" fill="#20d88b"/></marker></defs><path id="bestArrow" stroke="#20d88b" stroke-width="18" stroke-linecap="round" fill="none" marker-end="url(#arrowHead)"/></svg></div>
+<div class="controls"><button id="analyze" class="primary">♟ Найти лучший ход</button><div class="button-row"><button id="new">Новая партия</button><button id="flip">Перевернуть</button><button id="undo">Отменить ход</button></div><div id="status" role="status">Выбери фигуру, затем клетку назначения.</div></div></section>
+<section class="card"><div class="row"><b>Рекомендация Stockfish</b><span id="best" class="best">—</span></div><div id="eval" class="eval">Оценка появится после анализа.</div><p id="explanation" class="explanation">Нажми «Найти лучший ход». Приложение покажет стрелку на доске и объяснит, зачем нужен ход и к чему он может привести.</p><div id="variations"></div></section>
+<section class="card"><b>История партии</b><p id="history" class="history">Пока ходов нет.</p><label for="fen">Позиция FEN</label><textarea id="fen" rows="2" spellcheck="false"></textarea><button id="load">Загрузить позицию FEN</button></section></main>
+<footer>Stockfish 19 Lite · анализ на устройстве · требуется интернет для первой загрузки</footer></div><script type="module" src="./src/main.js"></script></body></html>
