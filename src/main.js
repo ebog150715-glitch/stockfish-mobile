@@ -1,3 +1,4 @@
+import './style.css';
 import { Chess } from 'chess.js';
 const game=new Chess();
 const board=document.querySelector('#board');
